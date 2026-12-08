@@ -360,6 +360,8 @@ function applyFx(fx) {
     const per = {}; Object.entries(fx.stamina || {}).forEach(([k, v]) => { const n = /^p[1-5]$/.test(k) ? S.lineup[+k[1] - 1] : k; per[n] = v; });
     Object.values(S.pl).forEach((p) => { p.stamina = clamp(p.stamina + (fx.staminaAll || 0) + (per[p.nick] || 0), 10, 100); });
   }
+  if (fx.statP) Object.entries(fx.statP).forEach(([n, [i, d]]) => { const p = S.pl[n]; if (p) p.stats[i] = clamp(+(p.stats[i] + d).toFixed(2), 30, p.cap[i]); });
+  if (fx.salary) Object.entries(fx.salary).forEach(([n, pct]) => { const p = S.pl[n]; if (p) p.salary = Math.round(p.salary * (1 + pct / 100) / 10) * 10; });
   if (fx.statAll) S.lineup.forEach((n) => { const p = S.pl[n], i = fx.statAll[0]; p.stats[i] = Math.min(p.cap[i], +(p.stats[i] + fx.statAll[1]).toFixed(2)); });
 }
 function priceOf(p) { return Math.max(15000, Math.round((Math.pow(Math.max(0, p.ovr - 66), 2) * 800 + 20000) / 1000) * 1000); }
@@ -547,13 +549,8 @@ function continueWeek() {
   S.morale = clamp(Math.round(S.morale + (60 - S.morale) * 0.1), 0, 100);
   let lastId = addMsg({ week: S.week, kind: 'train', title: 'Training report, week ' + prevWeek, body: rep.join('\n') + '\n\nIncome: ' + fm(inc) + ' (sponsors + fans) · Wages: -' + fm(sal) });
   if (newSeason) lastId = addMsg({ week: 1, kind: 'info', title: 'Season ' + S.season + ' starts', body: 'A new season begins. Organizers will send invitations as events approach. VRS rank, money and roster carry over.' });
-  if (Math.random() < 0.6) {
-    let pool = D.events.filter((e) => !S.usedEv.includes(e.id));
-    if (!pool.length) { S.usedEv = []; pool = D.events; }
-    const ev = pool[Math.floor(Math.random() * pool.length)];
-    S.usedEv.push(ev.id);
-    lastId = addMsg({ week: S.week, kind: 'event', ev: ev.id, picked: null });
-  }
+  const evN = Math.random() < 0.4 ? 0 : (Math.random() < 0.8 ? 1 : 2);
+  for (let k = 0; k < evN; k++) { const g = genEvent(); if (g) lastId = addMsg({ week: S.week, kind: 'event', gen: g, picked: null }); }
   if (S.run && S.run.over) S.run = null;
   // our running tournament: next stage this week?
   if (S.run && !S.run.over) {
@@ -577,6 +574,127 @@ function continueWeek() {
   aiMarketWeek();
   sendInvites(S.week);
   S.sel = lastId;
+}
+
+/* ---------------- procedural events: built fresh each time from the team's current state ---------------- */
+const pickR = (a) => a[Math.floor(Math.random() * a.length)];
+const rint = (a, b) => Math.round(a + Math.random() * (b - a));
+const r1k = (v) => Math.round(v / 1000) * 1000;
+const CITIES = ['Riyadh', 'Cologne', 'Katowice', 'Belgrade', 'Copenhagen', 'Paris', 'Warsaw', 'Lisbon', 'Austin', 'Shanghai', 'Singapore', 'Dallas', 'Berlin', 'Stockholm', 'Kyiv', 'Bucharest', 'Sofia', 'Istanbul', 'Dubai', 'Ho Chi Minh City'];
+const BRAND_A = ['Vex', 'Nova', 'Kairo', 'Zenit', 'Halo', 'Orbit', 'Pulse', 'Strato', 'Volt', 'Arcus', 'Lumen', 'Ferro', 'Nimbus', 'Rift', 'Quanta'];
+const BRAND_B = { peripherals: ['Gear', 'Peripherals', 'Mice'], drink: ['Energy', 'Fuel', 'Hydrate'], hardware: ['Systems', 'PC', 'Silicon'], apparel: ['Wear', 'Threads', 'Apparel'], telecom: ['Net', 'Mobile', 'Fiber'], chair: ['Seating', 'Chairs', 'Ergo'] };
+const brand = (cat) => pickR(BRAND_A) + ' ' + pickR(BRAND_B[cat]);
+const STATN = ['Aim', 'Reflexes', 'Tactics', 'Teamwork', 'Mentality'];
+const squad = () => S.lineup.concat(S.bench);
+const plOf = (n) => S.pl[n];
+const weakestStamina = () => squad().slice().sort((a, b) => plOf(a).stamina - plOf(b).stamina)[0];
+const ovrN = (n) => ovrOf(plOf(n).stats);
+// each generator looks at the current state and returns an event, or null if it does not fit right now
+const EVGEN = [
+  { w: () => (plOf(weakestStamina()).stamina < 50 ? 5 : 0.4), make: () => {
+    const n = weakestStamina(), st = plOf(n).stamina, inj = rint(25, 55);
+    return { title: n + ' is running on empty', body: n + '’s stamina is down to ' + st + '%. The team doctor says another heavy week could end in a wrist or back injury.',
+      choices: [{ label: 'Give ' + n + ' a full week off', sub: n + ' stamina +' + rint(25, 35) + ' · morale +2', fx: { stamina: { [n]: rint(25, 35) }, morale: 2 } },
+        { label: 'Keep ' + n + ' in practice', sub: 'Risky: about ' + inj + '% chance of a minor injury', fx: {}, risk: { p: inj / 100, fx: { stamina: { [n]: -20 }, statP: { [n]: [rint(0, 1), -1.5] }, morale: -3 }, good: n + ' pushed through and is fine.', bad: n + ' tweaked his wrist: stamina -20 and ' + STATN[0] + '/' + STATN[1] + ' dropped a little.' } }] }; } },
+  { w: () => 2, make: () => {
+    const n = pickR(squad()), s = rint(0, 4), g = +(rint(6, 14) / 10).toFixed(1);
+    return { title: n + ' is on fire in scrims', body: 'Over the last few days ' + n + ' has been the best player on the server. The coaches think it is a good moment to lean into ' + STATN[s] + '.',
+      choices: [{ label: 'Build practice around ' + n, sub: n + ' ' + STATN[s] + ' +' + g + ' · team stamina -3', fx: { statP: { [n]: [s, g] }, staminaAll: -3 } },
+        { label: 'Keep the normal schedule', sub: 'Morale +1', fx: { morale: 1 } }] }; } },
+  { w: () => 1.5, make: () => {
+    const n = pickR(squad()), s = rint(0, 4);
+    return { title: n + ' is in a slump', body: n + ' has looked off for a week: missed shots, late rotations and frustration in voice comms.',
+      choices: [{ label: 'One-on-one session with the coach', sub: '-' + fm(4000) + ' · ' + n + ' ' + STATN[s] + ' +0.6 · morale +2', fx: { money: -4000, statP: { [n]: [s, 0.6] }, morale: 2 } },
+        { label: 'Tell him to play through it', sub: 'Free, but about 40% chance it gets worse', fx: {}, risk: { p: 0.4, fx: { statP: { [n]: [s, -0.8] }, morale: -3 }, good: n + ' snapped out of it on his own.', bad: n + '’s slump dragged on: ' + STATN[s] + ' -0.8, morale down.' } }] }; } },
+  { w: () => 1.5, make: () => {
+    const n = pickR(squad()), fans = rint(1500, 6000) + Math.round(S.fans * 0.01), hrs = rint(6, 12);
+    return { title: n + ' wants to do a ' + hrs + '-hour charity stream', body: n + ' plans a ' + hrs + '-hour stream for a local charity. It will bring attention, but cut into sleep before practice.',
+      choices: [{ label: 'Support the stream', sub: '+' + fans.toLocaleString('en-US') + ' fans · morale +2 · ' + n + ' stamina -' + Math.round(hrs * 1.5), fx: { fans, morale: 2, stamina: { [n]: -Math.round(hrs * 1.5) } } },
+        { label: 'Ask him to postpone', sub: 'Morale -1', fx: { morale: -1 } }] }; } },
+  { w: () => (S.lineup.length + S.bench.length >= 2 ? 1.6 : 0), make: () => {
+    const [a, b] = shuffle(squad()).slice(0, 2), lose = rint(30, 55);
+    return { title: a + ' and ' + b + ' argue after practice', body: 'A disagreement about a retake call turned into a loud argument. The rest of the team went quiet.',
+      choices: [{ label: 'Back ' + a, sub: 'Morale +1 · ' + b + ' unhappy (stamina -6)', fx: { morale: 1, stamina: { [b]: -6 } } },
+        { label: 'Back ' + b, sub: 'Morale +1 · ' + a + ' unhappy (stamina -6)', fx: { morale: 1, stamina: { [a]: -6 } } },
+        { label: 'Hold a team meeting', sub: 'About ' + (100 - lose) + '% chance it clears the air', fx: {}, risk: { p: lose / 100, fx: { morale: -5 }, good: 'They talked it out. Morale +4.', goodFx: { morale: 4 }, bad: 'The meeting made it worse. Morale -5.' } }] }; } },
+  { w: () => 1.2, make: () => {
+    const mentor = squad().slice().sort((a, b) => plOf(b).stats[4] - plOf(a).stats[4])[0], kid = squad().slice().sort((a, b) => ovrN(a) - ovrN(b))[0];
+    if (mentor === kid) return null;
+    const s = rint(2, 3);
+    return { title: mentor + ' offers to mentor ' + kid, body: mentor + ' wants to spend extra evenings reviewing demos with ' + kid + '.',
+      choices: [{ label: 'Set it up', sub: kid + ' ' + STATN[s] + ' +0.9 · ' + mentor + ' stamina -8', fx: { statP: { [kid]: [s, 0.9] }, stamina: { [mentor]: -8 } } },
+        { label: 'Not now', sub: 'No effect', fx: {} }] }; } },
+  { w: () => 1.2, make: () => {
+    const n = squad().slice().sort((a, b) => ovrN(b) - ovrN(a))[rint(0, 1)], pct = rint(10, 30), cur = plOf(n).salary;
+    return { title: n + ' asks for a pay rise', body: n + '’s agent says other teams would pay more and asks for a ' + pct + '% raise (' + fm(cur) + ' → ' + fm(Math.round(cur * (1 + pct / 100))) + '/week).',
+      choices: [{ label: 'Agree to the raise', sub: 'Wage +' + pct + '% · morale +3', fx: { salary: { [n]: pct }, morale: 3 } },
+        { label: 'Refuse', sub: 'About 50% chance he gets unsettled', fx: {}, risk: { p: 0.5, fx: { morale: -4, stamina: { [n]: -10 } }, good: n + ' accepted the answer for now.', bad: n + ' is unsettled: morale -4, his stamina -10.' } }] }; } },
+  { w: () => 1.6, make: () => {
+    const cat = pickR(['peripherals', 'drink', 'hardware', 'apparel', 'telecom', 'chair']), b = brand(cat), amt = r1k(rint(10000, 30000) + S.fans * 0.3 + Math.max(0, 30 - rankOf()) * 900), days = rint(1, 3);
+    return { title: b + ' offers a sponsorship', body: b + ' (' + cat + ') offers ' + fm(amt) + ' for a ' + days + '-day content shoot and logos on the jersey.',
+      choices: [{ label: 'Sign the deal', sub: '+' + fm(amt) + ' · team stamina -' + days * 4, fx: { money: amt, staminaAll: -days * 4 } },
+        { label: 'Negotiate for more', sub: 'About 50/50: +' + fm(r1k(amt * 1.4)) + ' or they walk away', fx: {}, risk: { p: 0.5, fx: {}, good: b + ' agreed to the higher price.', goodFx: { money: r1k(amt * 1.4), staminaAll: -days * 4 }, bad: b + ' walked away from the deal.' } },
+        { label: 'Decline', sub: 'No effect', fx: {} }] }; } },
+  { w: () => 1.3, make: () => {
+    const c = pickR(CITIES), fans = rint(2500, 9000), cost = r1k(rint(4000, 12000));
+    return { title: 'Fan meetup in ' + c, body: 'The ' + MY + ' fan club in ' + c + ' asks for a signing session this weekend.',
+      choices: [{ label: 'Fly the team to ' + c, sub: '-' + fm(cost) + ' · +' + fans.toLocaleString('en-US') + ' fans · morale +3 · stamina -6', fx: { money: -cost, fans, morale: 3, staminaAll: -6 } },
+        { label: 'Send a video message instead', sub: '+' + Math.round(fans / 5).toLocaleString('en-US') + ' fans', fx: { fans: Math.round(fans / 5) } }] }; } },
+  { w: () => 1.2, make: () => {
+    const n = pickR(squad()), up = Math.random() < 0.6;
+    return up ? { title: 'A clip of ' + n + ' goes viral', body: 'A 1v4 clutch from ' + n + ' is all over social media this week.',
+      choices: [{ label: 'Push it on the team channels', sub: '+' + rint(3000, 9000).toLocaleString('en-US') + ' fans · morale +3', fx: { fans: rint(3000, 9000), morale: 3 } }, { label: 'Let it run on its own', sub: '+1,500 fans', fx: { fans: 1500 } }] }
+      : { title: n + ' in a social media storm', body: 'An old post by ' + n + ' resurfaced and fans are arguing about it.',
+      choices: [{ label: 'Public apology', sub: 'Morale -2 · fans steady', fx: { morale: -2 } }, { label: 'Stay silent', sub: 'About 45% chance it grows: -' + (4000).toLocaleString('en-US') + ' fans', fx: {}, risk: { p: 0.45, fx: { fans: -4000, morale: -4 }, good: 'The story died down by itself.', bad: 'It blew up: fans -4,000, morale -4.' } }] }; } },
+  { w: () => 0.9, make: () => {
+    const cost = r1k(rint(5000, 15000));
+    return { title: 'Internet outage at the gaming house', body: 'The fibre line is down and the provider says repairs could take ' + rint(3, 6) + ' days.',
+      choices: [{ label: 'Pay for an emergency backup line', sub: '-' + fm(cost) + ' · practice goes on', fx: { money: -cost } },
+        { label: 'Wait it out', sub: 'Free · team loses practice: Teamwork -0.5 for starters', fx: { statAll: [3, -0.5] } }] }; } },
+  { w: () => (S.money > 60000 ? 1 : 0.2), make: () => {
+    const c = pickR(CITIES), cost = r1k(rint(18000, 35000)), s = pickR([2, 3]);
+    return { title: 'Bootcamp opportunity in ' + c, body: 'A training facility in ' + c + ' has a free week and top-level scrim partners lined up.',
+      choices: [{ label: 'Book the bootcamp', sub: '-' + fm(cost) + ' · starters ' + STATN[s] + ' +0.8 · stamina -8', fx: { money: -cost, statAll: [s, 0.8], staminaAll: -8 } },
+        { label: 'Stay home', sub: 'No effect', fx: {} }] }; } },
+  { w: () => 1, make: () => {
+    const fee = r1k(rint(8000, 20000)), other = pickR(aiTeams());
+    return { title: 'Showmatch invitation vs ' + other.name, body: 'An organizer offers ' + fm(fee) + ' for a broadcast showmatch against ' + other.name + ' this week.',
+      choices: [{ label: 'Accept', sub: '+' + fm(fee) + ' · +2,000 fans · stamina -7', fx: { money: fee, fans: 2000, staminaAll: -7 } }, { label: 'Decline', sub: 'No effect', fx: {} }] }; } },
+  { w: () => (S.morale < 45 ? 4 : 0.3), make: () => ({ title: 'Team spirit is low', body: 'After recent results the mood at the gaming house is heavy. Players skip meals together and practice is quiet.',
+      choices: [{ label: 'Team dinner and a day off', sub: '-' + fm(5000) + ' · morale +8 · stamina +10', fx: { money: -5000, morale: 8, staminaAll: 10 } },
+        { label: 'Hire a sports psychologist for a week', sub: '-' + fm(12000) + ' · morale +5 · starters Mentality +0.6', fx: { money: -12000, morale: 5, statAll: [4, 0.6] } },
+        { label: 'Work harder', sub: 'About 50/50: a turnaround or more frustration', fx: { staminaAll: -6 }, risk: { p: 0.5, fx: { morale: -4 }, good: 'The extra work paid off. Morale +5.', goodFx: { morale: 5 }, bad: 'It backfired. Morale -4.' } }] }) },
+  { w: () => (S.morale > 80 ? 2 : 0.2), make: () => ({ title: 'Confidence is sky high', body: 'The team is in a great mood after recent results. Sponsors and fans are noticing.',
+      choices: [{ label: 'Film a behind-the-scenes series', sub: '+' + fm(10000) + ' · +5,000 fans · stamina -5', fx: { money: 10000, fans: 5000, staminaAll: -5 } }, { label: 'Keep heads down', sub: 'Morale +2', fx: { morale: 2 } }] }) },
+  { w: () => (S.money < 30000 ? 4 : 0), make: () => ({ title: 'The board is worried about money', body: 'The budget is down to ' + fm(S.money) + '. The board wants a plan before wages fall due.',
+      choices: [{ label: 'Take an emergency sponsor loan', sub: '+' + fm(40000) + ' now · morale -2', fx: { money: 40000, morale: -2 } }, { label: 'Cut costs at the gaming house', sub: '+' + fm(15000) + ' · stamina -8', fx: { money: 15000, staminaAll: -8 } }] }) },
+  { w: () => 1, make: () => {
+    const n = pickR(squad()), days = rint(2, 5);
+    return { title: n + ' needs to fly home', body: n + ' has a family matter and asks for ' + days + ' days at home.',
+      choices: [{ label: 'Let him go', sub: 'Morale +3 · ' + n + ' misses practice (focus stat -0.3)', fx: { morale: 3, statP: { [n]: [S.plan[n] ? S.plan[n].f : 0, -0.3] } } },
+        { label: 'Ask him to stay', sub: 'Morale -4 · ' + n + ' stamina -10', fx: { morale: -4, stamina: { [n]: -10 } } }] }; } },
+  { w: () => 1, make: () => {
+    const host = pickR(['a CS podcast', 'a big streamer', 'a national TV channel', 'an esports news site']), n = pickR(squad());
+    return { title: n + ' is invited onto ' + host, body: host[0].toUpperCase() + host.slice(1) + ' wants ' + n + ' for an interview about ' + MY + '’s season.',
+      choices: [{ label: 'Bold: "We are the best team in the world"', sub: 'Fans or ridicule, depending on results', fx: {}, risk: { p: rankOf() <= 5 ? 0.25 : 0.6, fx: { morale: -3 }, good: 'Fans loved it: +6,000 fans, morale +3.', goodFx: { fans: 6000, morale: 3 }, bad: 'The clip got mocked online: morale -3.' } },
+        { label: 'Humble: "One match at a time"', sub: '+1,500 fans', fx: { fans: 1500 } }, { label: 'Decline', sub: 'No effect', fx: {} }] }; } }
+];
+function genEvent() {
+  for (let k = 0; k < 6; k++) {
+    S.evRecent = S.evRecent || [];
+    const live = EVGEN.map((x, i) => ({ x, i, w: x.w() * (S.evRecent.includes(i) ? 0.12 : 1) })).filter((o) => o.w > 0);
+    const g = pickW(live, (o) => o.w), e = g && g.x.make();
+    if (e) { S.evRecent = [g.i].concat(S.evRecent).slice(0, 5); return e; }
+  }
+  return null;
+}
+function applyRiskChoice(m, i) {
+  const c = m.gen.choices[i]; applyFx(c.fx || {});
+  if (c.risk) {
+    const bad = Math.random() < c.risk.p;
+    if (bad) applyFx(c.risk.fx || {}); else if (c.risk.goodFx) applyFx(c.risk.goodFx);
+    m.outcome = { bad, text: bad ? c.risk.bad : c.risk.good };
+  }
 }
 
 /* ---------------- transfer market: live rosters, AI moves, offers, news ---------------- */
@@ -1129,6 +1247,7 @@ function viewHub() {
   }
   const tag = { info: ['News', '#8B98A8'], tour: ['Tournament', '#F0B429'], train: ['Training', '#6BA6E8'], event: ['Decision', '#E8763D'], invite: ['Invitation', '#F0B429'], offer: ['Offer', '#56D364'] };
   const view = (m) => {
+    if (m.kind === 'event' && m.gen) return Object.assign({}, m, { title: m.gen.title, body: m.gen.body, choices: m.gen.choices });
     if (m.kind === 'event') { const e = D.events.find((x) => x.id === m.ev); return Object.assign({}, m, { title: fill(e.title), body: fill(e.body), choices: e.choices.map((c) => ({ label: fill(c.label), sub: fill(c.sub) })) }); }
     if (m.kind === 'invite') return Object.assign({}, m, inviteView(m));
     return m;
@@ -1181,7 +1300,7 @@ function viewHub() {
     <section class="panel scroll${hide(mp, 'msg')}" style="flex:1 1 auto;display:flex;flex-direction:column;gap:10px">
       <span class="hud xs" style="color:${tag[cm.kind][1]}">${tag[cm.kind][0]} · Week ${cm.week}</span>
       <span class="hud" style="font-size:18px;font-weight:700">${esc(cm.title)}</span>
-      <span style="font-size:13px;color:var(--ink2);white-space:pre-line">${esc(cm.body)}</span>${choices}
+      <span style="font-size:13px;color:var(--ink2);white-space:pre-line">${esc(cm.body)}</span>${choices}${cm.outcome ? `<div class="hit" style="padding:10px 12px;border-radius:5px;border-left:3px solid ${cm.outcome.bad ? 'var(--bad)' : 'var(--good)'};background:${cm.outcome.bad ? '#2A1414' : '#12261C'};font-size:13px"><b>${cm.outcome.bad ? 'It went wrong' : 'It worked out'}</b><br>${esc(cm.outcome.text)}</div>` : ''}
     </section>
     <section class="panel hubside${hide(mp, 'season')}" style="display:flex;flex-direction:column;gap:6px;max-height:46%;min-height:0">
       <div style="display:flex;gap:4px">${opt('side2', 'cal', 'Season calendar', side === 'cal')}${opt('side2', 'vrs', 'VRS standings', side === 'vrs')}</div>
@@ -1524,6 +1643,7 @@ const ACT = {
       else news('rumour', MY + ' reject ' + team(m.tid).name + '’s ' + fm(m.fee) + ' bid for ' + m.nick + '.', { nick: m.nick, photo: S.pl[m.nick] && S.pl[m.nick].photo, from: S.me, to: m.tid, mine: true });
       m.picked = i; m.read = true; return;
     }
+    if (m.gen) { applyRiskChoice(m, i); m.picked = i; m.read = true; if (m.outcome) toast(m.outcome.text); return; }
     const e = D.events.find((x) => x.id === m.ev); applyFx(e.choices[i].fx); m.picked = i; m.read = true; },
   friendly: () => { if (S.run && !S.run.over) return; M = freshMatch(S.friendlyOpp || 'vit', { kind: 'friendly' }); S.tab = 'hub'; },
   playTour: () => { if (!S.run || S.run.over || !S.run.queue.length) return; M = freshMatch(S.run.queue[0], { kind: 'tour', id: S.run.id }, boNow(S.run)); S.tab = 'hub'; },
