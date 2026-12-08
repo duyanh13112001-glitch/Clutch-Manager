@@ -127,7 +127,7 @@ select{background:var(--p2);color:var(--ink);border:1px solid var(--line);border
   nav{order:2;flex:0 0 auto;max-width:none;flex-direction:row;gap:0;margin:0 -8px;padding:2px 2px max(2px,env(safe-area-inset-bottom));background:rgba(17,24,33,.98);border-top:1px solid var(--line)}
   nav>.panel{display:none!important}
   .navb{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;padding:6px 2px;min-height:52px;font-size:9.5px;letter-spacing:.02em;text-align:center;justify-content:center;position:relative;border:0;border-top:2px solid transparent;border-radius:0;line-height:1.1}
-  .navb.on{background:transparent;border-top-color:var(--acc)}
+  .navb.on{background:transparent;border-top-color:var(--acc);box-shadow:none!important}
   .navb .badge{position:absolute;top:3px;right:calc(50% - 22px);margin:0;font-size:9px;padding:1px 4px}
   h1{font-size:18px}
   .panel{padding:10px}
@@ -169,6 +169,49 @@ select{background:var(--p2);color:var(--ink);border:1px solid var(--line);border
   .newsgrid{display:flex!important;flex-direction:column}
   .newsgrid aside{display:none!important}
 }
+
+/* ---- squad card controls ---- */
+.sbtn{all:unset;box-sizing:border-box;display:grid;grid-template-columns:78px minmax(0,1fr) 26px 34px;align-items:center;gap:6px;font-size:12px;padding:5px 6px;margin:0 -6px;border-radius:4px;cursor:pointer;border:1px solid transparent;transition:background .18s,border-color .18s,transform .12s}
+.sbtn .sname{color:#A0AAB6;transition:color .18s}
+.sbtn:hover{background:rgba(255,255,255,.035)}.sbtn:hover .sname{color:var(--ink)}
+.sbtn.on{background:rgba(232,118,61,.09);border-color:rgba(232,118,61,.45)}.sbtn.on .sname{color:#fff;font-weight:700}
+.sbtn:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.sbtn:active{transform:scale(.985)}
+.segc{position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:var(--p2);border:1px solid var(--line);border-radius:6px;padding:3px}
+.segk{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4);border-radius:4px;background:#2B1A12;border:1px solid var(--acc);transform:translateX(calc(var(--k) * 100%));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.segb{position:relative;z-index:1;background:none;border:0;color:var(--mut);font:600 12px 'Chakra Petch',sans-serif;min-height:32px;cursor:pointer;border-radius:4px;transition:color .2s}
+.segb:hover{color:var(--ink)}.segb.on{color:#fff}
+.tnote{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.45;color:var(--ink2)}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--acc);margin-top:5px;flex:none;box-shadow:0 0 0 0 rgba(232,118,61,.6);animation:tdot 2s infinite}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.acts.three{grid-template-columns:1fr 1fr .8fr}
+.abtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 10px;min-height:44px;background:var(--p2);border:1px solid var(--line);border-radius:5px;color:var(--ink);cursor:pointer;text-align:left;transition:background .18s,border-color .18s,transform .12s}
+.abtn small{font:600 10px 'Chakra Petch',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.abtn b{font:700 14px 'Chakra Petch',sans-serif;white-space:nowrap}
+.abtn:hover:not([disabled]){border-color:#4A5A6C;background:#1C2633}
+.abtn.on{border-color:var(--them);background:#2A2112}.abtn.on small{color:var(--them)}
+.abtn.red b{color:var(--bad)}
+.abtn[disabled]{opacity:.45;cursor:not-allowed}
+/* ---- motion ---- */
+.btn,.opt,.navb,.card,.tcard,.panel button{transition:background-color .18s,border-color .18s,color .18s,transform .12s,box-shadow .2s,opacity .2s}
+.btn:active:not([disabled]),.opt:active,.abtn:active:not([disabled]),.segb:active,.navb:active{transform:scale(.96)}
+.card{transition:border-color .2s,transform .2s,box-shadow .2s}
+@media (hover:hover){.card:hover{border-color:#3A4757;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}.card:hover .photo img{transform:scale(1.04)}}
+.photo img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.hit{animation:hit .38s cubic-bezier(.2,.8,.2,1)}
+main.enter>*{animation:rise .34s cubic-bezier(.2,.8,.2,1) both}
+main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animation-delay:.08s}main.enter>*:nth-child(4){animation-delay:.12s}
+main.enter .cards>*{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+main.enter .cards>*:nth-child(2){animation-delay:.04s}main.enter .cards>*:nth-child(3){animation-delay:.08s}main.enter .cards>*:nth-child(4){animation-delay:.12s}main.enter .cards>*:nth-child(5){animation-delay:.16s}main.enter .cards>*:nth-child(n+6){animation-delay:.2s}
+main.enter .bar>i{animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+.toast{animation:toast .32s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:761px){.navb.on{box-shadow:inset 3px 0 0 var(--acc)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bar>i{transform-origin:left center}
+@keyframes hit{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes toast{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes tdot{0%{box-shadow:0 0 0 0 rgba(232,118,61,.55)}70%{box-shadow:0 0 0 7px rgba(232,118,61,0)}100%{box-shadow:0 0 0 0 rgba(232,118,61,0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:1100px){.grid-hub,.mgrid,.vgrid,.pickgrid{grid-template-columns:1fr;height:auto}.detail{position:static}.match{height:auto}}
 </style>
 </head>
@@ -1024,7 +1067,8 @@ function radarModel() {
 }
 
 /* ---------------- views ---------------- */
-const opt = (act, arg, label, on, title) => `<button class="opt${on ? ' on' : ''}" data-act="${act}" data-arg="${esc(arg)}" aria-pressed="${on}"${title ? ` title="${esc(title)}"` : ''}>${esc(label)}</button>`;
+let HIT = '', LASTVIEW = '';
+const opt = (act, arg, label, on, title) => `<button class="opt${on ? ' on' : ''}${HIT === act + '|' + arg ? ' hit' : ''}" data-act="${act}" data-arg="${esc(arg)}" aria-pressed="${on}"${title ? ` title="${esc(title)}"` : ''}>${esc(label)}</button>`;
 function viewHeader() {
   const rank = rankOf();
   return `<header>
@@ -1150,8 +1194,8 @@ function viewTeam() {
   const card = (n, isBench) => {
     const p = S.pl[n], pl = S.plan[n] || (S.plan[n] = { f: 0, i: 'vua' }), dl = S.delta[n];
     const ph = photoSrc(p.photo);
-    const rows = p.stats.map((v, i) => { const on = pl.f === i;
-      return `<div class="statrow"><span style="color:${on ? 'var(--ink)' : '#A0AAB6'};font-weight:${on ? 700 : 400}">${FOC[i]}</span><div class="bar"><i style="width:${v}%;background:${on ? 'var(--acc)' : 'var(--us)'}"></i></div><b style="text-align:right">${Math.floor(v)}</b><span style="text-align:right;font-size:10.5px;color:var(--good)">${dl && dl.f === i && dl.g > 0 ? '+' + dl.g.toFixed(1) : ''}</span></div>`; }).join('');
+    const rows = p.stats.map((v, i) => { const on = pl.f === i, hit = HIT === 'focus|' + n + ':' + i;
+      return `<button class="statrow sbtn${on ? ' on' : ''}${hit ? ' hit' : ''}" data-act="focus" data-arg="${esc(n + ':' + i)}" aria-pressed="${on}" title="Train ${FOC[i]} this week"><span class="sname">${FOC[i]}</span><div class="bar"><i style="width:${v}%;background:${on ? 'var(--acc)' : 'var(--us)'}"></i></div><b style="text-align:right">${Math.floor(v)}</b><span style="text-align:right;font-size:10.5px;color:var(--good)">${dl && dl.f === i && dl.g > 0 ? '+' + dl.g.toFixed(1) : ''}</span></button>`; }).join('');
     const cur = p.stats[pl.f], cap = p.cap[pl.f];
     const ptxt = pl.i === 'nghi' ? 'Resting this week to recover stamina.' : (cur >= cap ? FOC[pl.f] + ' hit potential cap (' + cap + '). Pick another attribute.' : FOC[pl.f] + ': ' + cur.toFixed(1) + ' / cap ' + cap);
     const ints = [['nghi', 'Rest', '+24 stamina, no rating gain'], ['nhe', 'Light', '+0.35/week, +8 stamina'], ['vua', 'Medium', '+0.6/week, -4 stamina'], ['nang', 'Heavy', '+0.9/week, -13 stamina']];
@@ -1160,9 +1204,9 @@ function viewTeam() {
       <select data-act="swap" data-arg="${esc(n)}"><option value="">Choose player…</option>${S.lineup.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label>`
       : (S.bench.length ? `<label class="xs mut" style="display:flex;flex-direction:column;gap:4px">Move to bench, bring in
       <select data-act="swapIn" data-arg="${esc(n)}"><option value="">Choose bench player…</option>${S.bench.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label>` : ''))
-      + `<div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn" style="flex:1" data-act="listP" data-arg="${esc(n)}" ${winOpen(S.week) ? '' : 'disabled'} title="Value ${fm(val)}. AI teams send offers to your inbox each week.">${listed ? 'Unlist (' + fm(S.listed[n]) + ')' : 'Transfer list · ' + fm(val)}</button>
-      <button class="btn" style="flex:1" data-act="quickSell" data-arg="${esc(n)}" ${winOpen(S.week) ? '' : 'disabled'} title="Sell now to a random top team for 70% of value">Quick sale · ${fm(Math.round(val * 0.7 / 1000) * 1000)}</button>
-      ${isBench ? `<button class="btn red" style="flex:1" data-act="release" data-arg="${esc(n)}" ${winOpen(S.week) ? '' : 'disabled'}>Release (free)</button>` : ''}</div>`;
+      + `<div class="acts${isBench ? ' three' : ''}"><button class="abtn${listed ? ' on' : ''}" data-act="listP" data-arg="${esc(n)}" ${winOpen(S.week) ? '' : 'disabled'} title="Value ${fm(val)}. AI teams send offers to your inbox each week."><small>${listed ? 'Listed · unlist' : 'Transfer list'}</small><b>${fm(listed ? S.listed[n] : val)}</b></button>
+      <button class="abtn" data-act="quickSell" data-arg="${esc(n)}" ${winOpen(S.week) ? '' : 'disabled'} title="Sell now to a random top team for 70% of value"><small>Quick sale</small><b>${fm(Math.round(val * 0.7 / 1000) * 1000)}</b></button>
+      ${isBench ? `<button class="abtn red" data-act="release" data-arg="${esc(n)}" ${winOpen(S.week) ? '' : 'disabled'}><small>Release</small><b>Free</b></button>` : ''}</div>${winOpen(S.week) ? '' : `<span class="xs mut">Transfer window closed · opens ${nextWin(S.week)}</span>`}`;
     return `<article class="card"${isBench ? ' style="border-style:dashed"' : ''}>
       <div class="photo" style="border-bottom:2px solid ${RC[p.rarity] || '#8B98A8'}">${ph ? `<img src="${esc(ph)}" alt="Photo ${esc(n)}">` : `<div class="init">${esc(n.slice(0, 2).toUpperCase())}</div>`}
         </div>
@@ -1171,10 +1215,9 @@ function viewTeam() {
       <div style="display:flex;flex-direction:column;gap:6px">${rows}</div>
       <div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-size:12px"><span class="mut">Stamina</span><span>${p.stamina}%</span></div><div class="bar"><i style="width:${p.stamina}%;background:${p.stamina >= 70 ? 'var(--good)' : (p.stamina >= 40 ? 'var(--them)' : 'var(--bad)')}"></i></div></div>
       <div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--line)">
-        <div style="display:flex;justify-content:space-between" class="xs"><span class="hud mut">Weekly training</span><span class="mut">${fm(p.salary)}/week</span></div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px">${FOC.map((f, i) => opt('focus', n + ':' + i, f, pl.f === i)).join('')}</div>
-        <div style="display:flex;gap:4px">${ints.map((o) => opt('intensity', n + ':' + o[0], o[1], pl.i === o[0], o[2])).join('')}</div>
-        <span class="xs mut">${esc(ptxt)}</span>${swap}
+        <div style="display:flex;justify-content:space-between;align-items:baseline" class="xs"><span class="hud mut">Weekly training</span><span class="mut">Wage ${fm(p.salary)}/wk</span></div>
+        <div class="segc" role="group" aria-label="Training intensity" style="--k:${['nghi', 'nhe', 'vua', 'nang'].indexOf(pl.i)}"><span class="segk"></span>${ints.map((o) => `<button class="segb${pl.i === o[0] ? ' on' : ''}" data-act="intensity" data-arg="${esc(n + ':' + o[0])}" aria-pressed="${pl.i === o[0]}" title="${esc(o[2])}">${o[1]}</button>`).join('')}</div>
+        <div class="tnote"><span class="tdot"></span><span>${esc(ptxt)}<br><span class="mut">${esc((ints.find((o) => o[0] === pl.i) || ints[2])[2])} · tap a stat above to change focus</span></span></div>${swap}
       </div></article>`;
   };
   return `<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px"><h1>Squad &amp; training</h1><span class="mut">Training applies when you advance a week. Squad of up to 7 players (5 starters, 2 bench).</span></div>
@@ -1462,7 +1505,8 @@ function render() {
   else if (S.tab === 'base') main = viewBase();
   else if (S.tab === 'news') main = viewNews();
   else main = viewMarket();
-  document.getElementById('root').innerHTML = `<div class="app">${viewHeader()}<div class="body">${viewNav()}<main${S.tab === 'hub' || S.tab === 'news' ? ' class="fit"' : ''}>${main}</main></div>${toastMsg ? `<div class="toast" role="status">${esc(toastMsg)}</div>` : ''}</div>`;
+  const vk = S.tab + '|' + (S.mp || '') + '|' + (M ? M.stage + (M.mp || '') : ''), enter = vk !== LASTVIEW; LASTVIEW = vk;
+  document.getElementById('root').innerHTML = `<div class="app">${viewHeader()}<div class="body">${viewNav()}<main class="${S.tab === 'hub' || S.tab === 'news' ? 'fit' : ''}${enter ? ' enter' : ''}">${main}</main></div>${toastMsg ? `<div class="toast" role="status">${esc(toastMsg)}</div>` : ''}</div>`;
 }
 function toast(m) { toastMsg = m; render(); setTimeout(() => { if (toastMsg === m) { toastMsg = ''; render(); } }, 3500); }
 
@@ -1542,9 +1586,11 @@ const CHANGE = {
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
   if (!el || el.disabled || el.tagName === 'SELECT' || !ACT[el.dataset.act]) return;
+  HIT = el.dataset.act + '|' + (el.dataset.arg || '');
   ACT[el.dataset.act](el.dataset.arg, el);
   if (S && !PICK) save();
   render();
+  HIT = '';
 });
 document.addEventListener('change', (e) => {
   const el = e.target.closest('select[data-act]');
