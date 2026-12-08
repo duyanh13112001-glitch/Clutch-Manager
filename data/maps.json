@@ -1,0 +1,40 @@
+{
+ "note": "Active Duty pool of 7 maps; ctBias is the estimated CT-side lean used by the game.",
+ "maps": [
+  {
+   "id": "ancient",
+   "name": "Ancient",
+   "ctBias": 0.0
+  },
+  {
+   "id": "anubis",
+   "name": "Anubis",
+   "ctBias": 0.0
+  },
+  {
+   "id": "cache",
+   "name": "Cache",
+   "ctBias": 0.02
+  },
+  {
+   "id": "dust2",
+   "name": "Dust II",
+   "ctBias": -0.02
+  },
+  {
+   "id": "inferno",
+   "name": "Inferno",
+   "ctBias": 0.02
+  },
+  {
+   "id": "mirage",
+   "name": "Mirage",
+   "ctBias": 0.03
+  },
+  {
+   "id": "nuke",
+   "name": "Nuke",
+   "ctBias": 0.06
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "name": "Team Falcons",
+ "short": "FAL",
+ "vrs": 1764,
+ "vrsRank": 7,
+ "color": "#0F7A4A",
+ "note": "HLTV Rating 3.0, past 3 months (HLTV PGL Major Singapore 2026 previews). The 0-100 attributes are game conversions.",
+ "players": [
+  {
+   "nick": "m0NESY",
+   "real": "Ilya Osipov",
+   "role": "AWPer",
+   "rarity": "Legendary",
+   "rating": "1.22",
+   "score": 91,
+   "stats": [
+    94,
+    91,
+    73,
+    77,
+    91
+   ],
+   "stamina": 84,
+   "salary": 950,
+   "cap": [
+    99,
+    98,
+    85,
+    88,
+    95
+   ],
+   "photo": 3
+  },
+  {
+   "nick": "NiKo",
+   "real": "Nikola Kovač",
+   "role": "Entry",
+   "rarity": "Legendary",
+   "rating": "1.07",
+   "score": 78,
+   "stats": [
+    83,
+    86,
+    78,
+    78,
+    81
+   ],
+   "stamina": 72,
+   "salary": 900,
+   "cap": [
+    97,
+    92,
+    88,
+    88,
+    90
+   ],
+   "photo": 1
+  },
+  {
+   "nick": "kyousuke",
+   "real": "Maksim Lukin",
+   "role": "Lurker",
+   "rarity": "Legendary",
+   "rating": "1.09",
+   "score": 84,
+   "stats": [
+    85,
+    85,
+    69,
+    75,
+    85
+   ],
+   "stamina": 88,
+   "salary": 700,
+   "cap": [
+    98,
+    98,
+    90,
+    92,
+    95
+   ],
+   "photo": 4
+  },
+  {
+   "nick": "TeSeS",
+   "real": "René Madsen",
+   "role": "Support",
+   "rarity": "Rare",
+   "rating": "0.98",
+   "score": 65,
+   "stats": [
+    79,
+    79,
+    77,
+    87,
+    83
+   ],
+   "stamina": 76,
+   "salary": 520,
+   "cap": [
+    88,
+    86,
+    86,
+    94,
+    90
+   ],
+   "photo": 2
+  },
+  {
+   "nick": "karrigan",
+   "real": "Finn Andersen",
+   "role": "IGL",
+   "rarity": "Rare",
+   "rating": "0.80",
+   "score": 54,
+   "stats": [
+    68,
+    68,
+    96,
+    92,
+    87
+   ],
+   "stamina": 61,
+   "salary": 650,
+   "cap": [
+    72,
+    74,
+    99,
+    96,
+    95
+   ],
+   "photo": 0
+  }
+ ],
+ "maps": {
+  "ancient": {
+   "wr": 33,
+   "rec": "3–6"
+  },
+  "anubis": {
+   "wr": 56,
+   "rec": "5–4"
+  },
+  "dust2": {
+   "wr": 42,
+   "rec": "5–7"
+  },
+  "inferno": {
+   "wr": 50,
+   "rec": "2–2"
+  },
+  "mirage": {
+   "wr": 54,
+   "rec": "7–6"
+  },
+  "nuke": {
+   "wr": 33,
+   "rec": "1–2"
+  }
+ },
+ "photos": [
+  "data/photos/fal/1.png",
+  "data/photos/fal/2.png",
+  "data/photos/fal/3.png",
+  "data/photos/fal/4.png",
+  "data/photos/fal/5.png"
+ ],
+ "logo": "data/logos/fal.png"
+}

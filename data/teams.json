@@ -1,0 +1,2165 @@
+{
+ "source": "Valve Regional Standings (VRS), global, 2 Nov 2026; rosters from tradeit.gg. Player scores from rdy.gg (BLAST Rivals Fall 2026 matches) for MOUZ, FURIA and G2; others are estimated from team strength. Map winrates: SteamAnalyst (~13 months) for Vitality, plus some MOUZ, FUT and G2 maps.",
+ "teams": [
+  {
+   "id": "mouz",
+   "name": "MOUZ",
+   "short": "MOZ",
+   "region": "Europe",
+   "vrs": 1960,
+   "vrsRank": 1,
+   "color": "#E2324A",
+   "power": 86.5,
+   "players": [
+    {
+     "nick": "xertioN",
+     "role": "Entry",
+     "stats": [
+      84,
+      88,
+      82,
+      84,
+      84
+     ],
+     "ovr": 84,
+     "score": 85,
+     "src": "hltv",
+     "photo": "data/photos/mouz/xertion.png",
+     "rating": "1.10"
+    },
+    {
+     "nick": "torzsi",
+     "role": "AWPer",
+     "stats": [
+      90,
+      87,
+      78,
+      81,
+      84
+     ],
+     "ovr": 84,
+     "score": 76,
+     "src": "rdy",
+     "photo": "data/photos/mouz/torzsi.png"
+    },
+    {
+     "nick": "Spinx",
+     "role": "Support",
+     "stats": [
+      88,
+      88,
+      89,
+      95,
+      85
+     ],
+     "ovr": 89,
+     "score": 79,
+     "src": "hltv",
+     "photo": "data/photos/mouz/spinx.png",
+     "rating": "1.15"
+    },
+    {
+     "nick": "PR",
+     "role": "Lurker",
+     "stats": [
+      85,
+      85,
+      82,
+      80,
+      88
+     ],
+     "ovr": 84,
+     "score": 75,
+     "src": "hltv",
+     "photo": "data/photos/mouz/pr.png",
+     "rating": "1.09"
+    },
+    {
+     "nick": "xelex",
+     "role": "Rifler",
+     "stats": [
+      84,
+      84,
+      81,
+      82,
+      82
+     ],
+     "ovr": 83,
+     "score": 71,
+     "src": "hltv",
+     "photo": "data/photos/mouz/xelex.png",
+     "rating": "1.07"
+    }
+   ],
+   "maps": {
+    "mirage": {
+     "wr": 90,
+     "rec": "18–2"
+    }
+   },
+   "logo": "data/logos/mouz.svg"
+  },
+  {
+   "id": "vit",
+   "name": "Team Vitality",
+   "short": "VIT",
+   "region": "Europe",
+   "vrs": 1922,
+   "vrsRank": 2,
+   "color": "#FFD43B",
+   "power": 85.8,
+   "players": [
+    {
+     "nick": "ZywOo",
+     "role": "AWPer",
+     "stats": [
+      98,
+      96,
+      83,
+      86,
+      94
+     ],
+     "ovr": 91,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/vit/zywoo.png",
+     "rating": "1.31"
+    },
+    {
+     "nick": "ropz",
+     "role": "Rifler",
+     "stats": [
+      90,
+      90,
+      84,
+      85,
+      87
+     ],
+     "ovr": 87,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/vit/ropz.png",
+     "rating": "1.18"
+    },
+    {
+     "nick": "flameZ",
+     "role": "Support",
+     "stats": [
+      88,
+      88,
+      88,
+      94,
+      85
+     ],
+     "ovr": 89,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/vit/flamez.png",
+     "rating": "1.14"
+    },
+    {
+     "nick": "mezii",
+     "role": "Lurker",
+     "stats": [
+      85,
+      86,
+      82,
+      80,
+      87
+     ],
+     "ovr": 84,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/vit/mezii.png"
+    },
+    {
+     "nick": "apEX",
+     "role": "IGL",
+     "stats": [
+      72,
+      72,
+      94,
+      92,
+      88
+     ],
+     "ovr": 84,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/vit/apex.png",
+     "rating": "0.87"
+    }
+   ],
+   "maps": {
+    "anubis": {
+     "wr": 50,
+     "rec": "5–5"
+    },
+    "cache": {
+     "wr": 56,
+     "rec": "5–4"
+    },
+    "dust2": {
+     "wr": 73,
+     "rec": "11–4"
+    },
+    "inferno": {
+     "wr": 71,
+     "rec": "5–2"
+    },
+    "mirage": {
+     "wr": 62,
+     "rec": "8–5"
+    },
+    "nuke": {
+     "wr": 50,
+     "rec": "3–3"
+    }
+   },
+   "logo": "data/logos/vit.png"
+  },
+  {
+   "id": "furia",
+   "name": "FURIA",
+   "short": "FUR",
+   "region": "Americas",
+   "vrs": 1912,
+   "vrsRank": 3,
+   "color": "#E6EDF3",
+   "power": 85.6,
+   "players": [
+    {
+     "nick": "KSCERATO",
+     "role": "Entry",
+     "stats": [
+      91,
+      94,
+      84,
+      86,
+      87
+     ],
+     "ovr": 88,
+     "score": 86,
+     "src": "hltv",
+     "photo": "data/photos/furia/kscerato.png",
+     "rating": "1.21"
+    },
+    {
+     "nick": "molodoy",
+     "role": "Rifler",
+     "stats": [
+      88,
+      88,
+      85,
+      85,
+      88
+     ],
+     "ovr": 87,
+     "score": 86,
+     "src": "hltv",
+     "photo": "data/photos/furia/molodoy.png",
+     "rating": "1.14"
+    },
+    {
+     "nick": "YEKINDAR",
+     "role": "Support",
+     "stats": [
+      84,
+      84,
+      89,
+      95,
+      83
+     ],
+     "ovr": 87,
+     "score": 85,
+     "src": "rdy",
+     "photo": "data/photos/furia/yekindar.png"
+    },
+    {
+     "nick": "yuurih",
+     "role": "Lurker",
+     "stats": [
+      81,
+      82,
+      78,
+      76,
+      83
+     ],
+     "ovr": 80,
+     "score": 63,
+     "src": "rdy",
+     "photo": "data/photos/furia/yuurih.png"
+    },
+    {
+     "nick": "FalleN",
+     "role": "IGL",
+     "stats": [
+      74,
+      74,
+      94,
+      88,
+      78
+     ],
+     "ovr": 82,
+     "score": 61,
+     "src": "hltv",
+     "photo": "data/photos/furia/fallen.png",
+     "rating": "0.90"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/furia.png"
+  },
+  {
+   "id": "aurora",
+   "name": "Aurora",
+   "short": "AUR",
+   "region": "Europe",
+   "vrs": 1860,
+   "vrsRank": 4,
+   "color": "#9B6BE8",
+   "power": 84.7,
+   "players": [
+    {
+     "nick": "woxic",
+     "role": "AWPer",
+     "stats": [
+      83,
+      80,
+      78,
+      81,
+      84
+     ],
+     "ovr": 81,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/aurora/woxic.png",
+     "rating": "1.01"
+    },
+    {
+     "nick": "XANTARES",
+     "role": "Rifler",
+     "stats": [
+      77,
+      77,
+      80,
+      81,
+      80
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/aurora/xantares.png",
+     "rating": "0.95"
+    },
+    {
+     "nick": "Wicadia",
+     "role": "Support",
+     "stats": [
+      84,
+      84,
+      87,
+      93,
+      82
+     ],
+     "ovr": 86,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/aurora/wicadia.png",
+     "rating": "1.08"
+    },
+    {
+     "nick": "Jimpphat",
+     "role": "Lurker",
+     "stats": [
+      86,
+      86,
+      81,
+      79,
+      88
+     ],
+     "ovr": 84,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/aurora/jimpphat.png",
+     "rating": "1.11"
+    },
+    {
+     "nick": "kyxsan",
+     "role": "IGL",
+     "stats": [
+      69,
+      71,
+      95,
+      89,
+      81
+     ],
+     "ovr": 81,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/aurora/kyxsan.png"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/aurora.png"
+  },
+  {
+   "id": "spirit",
+   "name": "Team Spirit",
+   "short": "SPR",
+   "region": "Europe",
+   "vrs": 1842,
+   "vrsRank": 5,
+   "color": "#C9D1D9",
+   "power": 84.3,
+   "players": [
+    {
+     "nick": "donk",
+     "role": "Entry",
+     "stats": [
+      92,
+      95,
+      83,
+      85,
+      87
+     ],
+     "ovr": 88,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/spirit/donk.png",
+     "rating": "1.23"
+    },
+    {
+     "nick": "sh1ro",
+     "role": "AWPer",
+     "stats": [
+      88,
+      85,
+      77,
+      80,
+      85
+     ],
+     "ovr": 83,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/spirit/sh1ro.png",
+     "rating": "1.11"
+    },
+    {
+     "nick": "zont1x",
+     "role": "Support",
+     "stats": [
+      78,
+      78,
+      85,
+      91,
+      78
+     ],
+     "ovr": 82,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/spirit/zont1x.png",
+     "rating": "0.97"
+    },
+    {
+     "nick": "tN1R",
+     "role": "Lurker",
+     "stats": [
+      82,
+      82,
+      80,
+      78,
+      85
+     ],
+     "ovr": 81,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/spirit/tn1r.png",
+     "rating": "1.04"
+    },
+    {
+     "nick": "magixx",
+     "role": "Rifler",
+     "stats": [
+      81,
+      81,
+      78,
+      79,
+      78
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/spirit/magixx.png",
+     "rating": "1.01"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/spirit.png"
+  },
+  {
+   "id": "betboom",
+   "name": "BetBoom Team",
+   "short": "BB",
+   "region": "Europe",
+   "vrs": 1786,
+   "vrsRank": 6,
+   "color": "#F59E0B",
+   "power": 83.3,
+   "players": [
+    {
+     "nick": "S1ren",
+     "role": "AWPer",
+     "stats": [
+      91,
+      88,
+      79,
+      82,
+      85
+     ],
+     "ovr": 85,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/betboom/s1ren.png"
+    },
+    {
+     "nick": "Boombl4",
+     "role": "IGL",
+     "stats": [
+      71,
+      73,
+      97,
+      91,
+      83
+     ],
+     "ovr": 83,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/betboom/boombl4.png"
+    },
+    {
+     "nick": "d1Ledez",
+     "role": "Support",
+     "stats": [
+      81,
+      81,
+      85,
+      91,
+      79
+     ],
+     "ovr": 83,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/betboom/d1ledez.png",
+     "rating": "1.02"
+    },
+    {
+     "nick": "zorte",
+     "role": "Lurker",
+     "stats": [
+      82,
+      82,
+      79,
+      77,
+      85
+     ],
+     "ovr": 81,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/betboom/zorte.png",
+     "rating": "1.04"
+    },
+    {
+     "nick": "Magnojez",
+     "role": "Rifler",
+     "stats": [
+      87,
+      87,
+      78,
+      79,
+      80
+     ],
+     "ovr": 82,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/betboom/magnojez.png",
+     "rating": "1.12"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/betboom.png"
+  },
+  {
+   "id": "fut",
+   "name": "FUT Esports",
+   "short": "FUT",
+   "region": "Europe",
+   "vrs": 1721,
+   "vrsRank": 8,
+   "color": "#56D364",
+   "power": 82.1,
+   "players": [
+    {
+     "nick": "dem0n",
+     "role": "Entry",
+     "stats": [
+      88,
+      91,
+      80,
+      82,
+      83
+     ],
+     "ovr": 85,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/fut/dem0n.png",
+     "rating": "1.16"
+    },
+    {
+     "nick": "Krabeni",
+     "role": "IGL",
+     "stats": [
+      81,
+      81,
+      88,
+      85,
+      81
+     ],
+     "ovr": 83,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/fut/krabeni.png",
+     "rating": "1.04"
+    },
+    {
+     "nick": "SunPayus",
+     "role": "AWPer",
+     "stats": [
+      91,
+      88,
+      77,
+      79,
+      85
+     ],
+     "ovr": 84,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/fut/sunpayus.png",
+     "rating": "1.16"
+    },
+    {
+     "nick": "dziugss",
+     "role": "Lurker",
+     "stats": [
+      81,
+      82,
+      78,
+      76,
+      83
+     ],
+     "ovr": 80,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/fut/dziugss.png"
+    },
+    {
+     "nick": "xfl0ud",
+     "role": "Rifler",
+     "stats": [
+      81,
+      80,
+      76,
+      77,
+      76
+     ],
+     "ovr": 78,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/fut/xfl0ud.png"
+    }
+   ],
+   "maps": {
+    "mirage": {
+     "wr": 33,
+     "rec": "1–2"
+    }
+   },
+   "logo": "data/logos/fut.png"
+  },
+  {
+   "id": "legacy",
+   "name": "Legacy",
+   "short": "LGC",
+   "region": "Americas",
+   "vrs": 1662,
+   "vrsRank": 9,
+   "color": "#F5C518",
+   "power": 81.0,
+   "players": [
+    {
+     "nick": "dumau",
+     "role": "Entry",
+     "stats": [
+      86,
+      89,
+      79,
+      81,
+      80
+     ],
+     "ovr": 83,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/legacy/dumau.png"
+    },
+    {
+     "nick": "latto",
+     "role": "Rifler",
+     "stats": [
+      90,
+      90,
+      81,
+      82,
+      83
+     ],
+     "ovr": 85,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/legacy/latto.png",
+     "rating": "1.18"
+    },
+    {
+     "nick": "ksloks",
+     "role": "Support",
+     "stats": [
+      88,
+      88,
+      82,
+      87,
+      82
+     ],
+     "ovr": 85,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/legacy/ksloks.png",
+     "rating": "1.15"
+    },
+    {
+     "nick": "arT",
+     "role": "IGL",
+     "stats": [
+      76,
+      78,
+      88,
+      84,
+      82
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/legacy/art.png"
+    },
+    {
+     "nick": "try",
+     "role": "AWPer",
+     "stats": [
+      85,
+      82,
+      76,
+      77,
+      77
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/legacy/try.png",
+     "rating": "1.06"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/legacy.png"
+  },
+  {
+   "id": "nemiga",
+   "name": "Nemiga",
+   "short": "NEM",
+   "region": "Europe",
+   "vrs": 1650,
+   "vrsRank": 10,
+   "color": "#E3262C",
+   "power": 80.8,
+   "players": [
+    {
+     "nick": "khaN",
+     "role": "AWPer",
+     "stats": [
+      86,
+      85,
+      76,
+      78,
+      80
+     ],
+     "ovr": 82,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/nemiga/khan.png"
+    },
+    {
+     "nick": "KaiR0N-",
+     "role": "Entry",
+     "stats": [
+      88,
+      91,
+      78,
+      80,
+      82
+     ],
+     "ovr": 84,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/nemiga/kair0n-.png",
+     "rating": "1.16"
+    },
+    {
+     "nick": "Xant3r",
+     "role": "Rifler",
+     "stats": [
+      83,
+      82,
+      78,
+      79,
+      78
+     ],
+     "ovr": 80,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/nemiga/xant3r.png"
+    },
+    {
+     "nick": "SYPH0",
+     "role": "Lurker",
+     "stats": [
+      88,
+      88,
+      78,
+      77,
+      84
+     ],
+     "ovr": 83,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/nemiga/syph0.png",
+     "rating": "1.14"
+    },
+    {
+     "nick": "robo",
+     "role": "IGL",
+     "stats": [
+      80,
+      80,
+      88,
+      85,
+      79
+     ],
+     "ovr": 82,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/nemiga/robo.png",
+     "rating": "1.02"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/nemiga.png"
+  },
+  {
+   "id": "g2",
+   "name": "G2 Esports",
+   "short": "G2",
+   "region": "Europe",
+   "vrs": 1616,
+   "vrsRank": 11,
+   "color": "#E5E7EB",
+   "power": 80.1,
+   "players": [
+    {
+     "nick": "NertZ",
+     "role": "Entry",
+     "stats": [
+      84,
+      87,
+      81,
+      83,
+      84
+     ],
+     "ovr": 84,
+     "score": 83,
+     "src": "hltv",
+     "photo": "data/photos/g2/nertz.png",
+     "rating": "1.09"
+    },
+    {
+     "nick": "HeavyGod",
+     "role": "Rifler",
+     "stats": [
+      84,
+      84,
+      82,
+      83,
+      83
+     ],
+     "ovr": 83,
+     "score": 78,
+     "src": "hltv",
+     "photo": "data/photos/g2/heavygod.png",
+     "rating": "1.07"
+    },
+    {
+     "nick": "huNter-",
+     "role": "IGL",
+     "stats": [
+      74,
+      74,
+      86,
+      92,
+      78
+     ],
+     "ovr": 81,
+     "score": 74,
+     "src": "hltv",
+     "photo": "data/photos/g2/hunter-.png",
+     "rating": "0.90"
+    },
+    {
+     "nick": "MATYS",
+     "role": "Lurker",
+     "stats": [
+      81,
+      81,
+      79,
+      77,
+      84
+     ],
+     "ovr": 80,
+     "score": 66,
+     "src": "hltv",
+     "photo": "data/photos/g2/matys.png",
+     "rating": "1.02"
+    },
+    {
+     "nick": "r1nkle",
+     "role": "AWPer",
+     "stats": [
+      84,
+      83,
+      79,
+      80,
+      79
+     ],
+     "ovr": 81,
+     "score": 65,
+     "src": "rdy",
+     "photo": "data/photos/g2/r1nkle.png"
+    }
+   ],
+   "maps": {
+    "ancient": {
+     "wr": 67,
+     "rec": "10–5"
+    }
+   },
+   "logo": "data/logos/g2.png"
+  },
+  {
+   "id": "1win",
+   "name": "1WIN",
+   "short": "1W",
+   "region": "Europe",
+   "vrs": 1598,
+   "vrsRank": 12,
+   "color": "#38BDF8",
+   "power": 79.8,
+   "players": [
+    {
+     "nick": "fame",
+     "role": "Entry",
+     "stats": [
+      85,
+      88,
+      78,
+      80,
+      79
+     ],
+     "ovr": 82,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/1win/fame.png"
+    },
+    {
+     "nick": "ArtFr0st",
+     "role": "AWPer",
+     "stats": [
+      88,
+      84,
+      79,
+      80,
+      80
+     ],
+     "ovr": 82,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/1win/artfr0st.png",
+     "rating": "1.10"
+    },
+    {
+     "nick": "Ax1Le",
+     "role": "Support",
+     "stats": [
+      76,
+      76,
+      81,
+      87,
+      75
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/1win/ax1le.png"
+    },
+    {
+     "nick": "BELCHONOKK",
+     "role": "Lurker",
+     "stats": [
+      79,
+      80,
+      76,
+      74,
+      81
+     ],
+     "ovr": 78,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/1win/belchonokk.png"
+    },
+    {
+     "nick": "nafany",
+     "role": "IGL",
+     "stats": [
+      76,
+      76,
+      90,
+      84,
+      75
+     ],
+     "ovr": 80,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/1win/nafany.png",
+     "rating": "0.95"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/1win.png"
+  },
+  {
+   "id": "navi",
+   "name": "Natus Vincere",
+   "short": "NAVI",
+   "region": "Europe",
+   "vrs": 1589,
+   "vrsRank": 13,
+   "color": "#FACC15",
+   "power": 79.6,
+   "players": [
+    {
+     "nick": "w0nderful",
+     "role": "AWPer",
+     "stats": [
+      95,
+      92,
+      78,
+      81,
+      87
+     ],
+     "ovr": 87,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/navi/w0nderful.png",
+     "rating": "1.24"
+    },
+    {
+     "nick": "iM",
+     "role": "Rifler",
+     "stats": [
+      81,
+      81,
+      78,
+      79,
+      78
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/navi/im.png",
+     "rating": "1.01"
+    },
+    {
+     "nick": "b1t",
+     "role": "Support",
+     "stats": [
+      87,
+      87,
+      84,
+      90,
+      80
+     ],
+     "ovr": 86,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/navi/b1t.png",
+     "rating": "1.13"
+    },
+    {
+     "nick": "makazze",
+     "role": "Lurker",
+     "stats": [
+      83,
+      83,
+      77,
+      75,
+      83
+     ],
+     "ovr": 80,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/navi/makazze.png",
+     "rating": "1.06"
+    },
+    {
+     "nick": "Aleksib",
+     "role": "IGL",
+     "stats": [
+      64,
+      66,
+      90,
+      84,
+      76
+     ],
+     "ovr": 76,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/navi/aleksib.png"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/navi.svg"
+  },
+  {
+   "id": "astralis",
+   "name": "Astralis",
+   "short": "AST",
+   "region": "Europe",
+   "vrs": 1572,
+   "vrsRank": 14,
+   "color": "#EF4444",
+   "power": 79.3,
+   "players": [
+    {
+     "nick": "Staehr",
+     "role": "Entry",
+     "stats": [
+      91,
+      94,
+      79,
+      81,
+      83
+     ],
+     "ovr": 86,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/astralis/staehr.png",
+     "rating": "1.22"
+    },
+    {
+     "nick": "siuhy",
+     "role": "AWPer",
+     "stats": [
+      83,
+      83,
+      78,
+      80,
+      79
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/astralis/siuhy.png"
+    },
+    {
+     "nick": "phzy",
+     "role": "IGL",
+     "stats": [
+      76,
+      77,
+      87,
+      86,
+      80
+     ],
+     "ovr": 78,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/astralis/phzy.png"
+    },
+    {
+     "nick": "ryu",
+     "role": "Lurker",
+     "stats": [
+      78,
+      79,
+      75,
+      73,
+      80
+     ],
+     "ovr": 77,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/astralis/ryu.png"
+    },
+    {
+     "nick": "Anlelele",
+     "role": "Rifler",
+     "stats": [
+      80,
+      80,
+      75,
+      78,
+      76
+     ],
+     "ovr": 78,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/astralis/anlelele.png",
+     "rating": "1.00"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/astralis.png"
+  },
+  {
+   "id": "nip",
+   "name": "Ninjas in Pyjamas",
+   "short": "NIP",
+   "region": "Europe",
+   "vrs": 1564,
+   "vrsRank": 15,
+   "color": "#A3E635",
+   "power": 79.2,
+   "players": [
+    {
+     "nick": "stavn",
+     "role": "AWPer",
+     "stats": [
+      84,
+      87,
+      77,
+      79,
+      78
+     ],
+     "ovr": 81,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/nip/stavn.png"
+    },
+    {
+     "nick": "sjuush",
+     "role": "Rifler",
+     "stats": [
+      82,
+      81,
+      77,
+      78,
+      77
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/nip/sjuush.png"
+    },
+    {
+     "nick": "xKacpersky",
+     "role": "Support",
+     "stats": [
+      75,
+      75,
+      80,
+      86,
+      74
+     ],
+     "ovr": 78,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/nip/xkacpersky.png"
+    },
+    {
+     "nick": "Krimbo",
+     "role": "IGL",
+     "stats": [
+      82,
+      82,
+      85,
+      84,
+      80
+     ],
+     "ovr": 83,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/nip/krimbo.png",
+     "rating": "1.06"
+    },
+    {
+     "nick": "adamb",
+     "role": "Entry",
+     "stats": [
+      82,
+      85,
+      73,
+      75,
+      75
+     ],
+     "ovr": 78,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/nip/adamb.png",
+     "rating": "1.05"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/nip.png"
+  },
+  {
+   "id": "parivision",
+   "name": "PARIVISION",
+   "short": "PRV",
+   "region": "Europe",
+   "vrs": 1560,
+   "vrsRank": 16,
+   "color": "#22D3EE",
+   "power": 79.1,
+   "players": [
+    {
+     "nick": "Jame",
+     "role": "AWPer",
+     "stats": [
+      84,
+      81,
+      90,
+      85,
+      83
+     ],
+     "ovr": 85,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/parivision/jame.png",
+     "rating": "1.03"
+    },
+    {
+     "nick": "xiELO",
+     "role": "Rifler",
+     "stats": [
+      82,
+      81,
+      77,
+      78,
+      77
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/parivision/xielo.png"
+    },
+    {
+     "nick": "zweih",
+     "role": "Support",
+     "stats": [
+      77,
+      77,
+      81,
+      87,
+      74
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/parivision/zweih.png",
+     "rating": "0.95"
+    },
+    {
+     "nick": "FL1T",
+     "role": "Lurker",
+     "stats": [
+      78,
+      79,
+      75,
+      73,
+      80
+     ],
+     "ovr": 77,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/parivision/fl1t.png"
+    },
+    {
+     "nick": "HObbit",
+     "role": "Rifler",
+     "stats": [
+      80,
+      80,
+      82,
+      83,
+      80
+     ],
+     "ovr": 75,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/parivision/hobbit.png"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/parivision.png"
+  },
+  {
+   "id": "mongolz",
+   "name": "The MongolZ",
+   "short": "MGZ",
+   "region": "Asia",
+   "vrs": 1554,
+   "vrsRank": 17,
+   "color": "#FB923C",
+   "power": 79.0,
+   "players": [
+    {
+     "nick": "910",
+     "role": "AWPer",
+     "stats": [
+      87,
+      84,
+      75,
+      78,
+      81
+     ],
+     "ovr": 81,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/mongolz/910.png"
+    },
+    {
+     "nick": "bLitz",
+     "role": "IGL",
+     "stats": [
+      83,
+      83,
+      77,
+      78,
+      78
+     ],
+     "ovr": 80,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/mongolz/blitz.png",
+     "rating": "1.07"
+    },
+    {
+     "nick": "Techno",
+     "role": "Support",
+     "stats": [
+      75,
+      75,
+      80,
+      86,
+      74
+     ],
+     "ovr": 78,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/mongolz/techno.png"
+    },
+    {
+     "nick": "nin9",
+     "role": "Lurker",
+     "stats": [
+      81,
+      81,
+      76,
+      74,
+      81
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/mongolz/nin9.png",
+     "rating": "1.01"
+    },
+    {
+     "nick": "cobrazera",
+     "role": "Rifler",
+     "stats": [
+      63,
+      65,
+      89,
+      83,
+      75
+     ],
+     "ovr": 75,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/mongolz/cobrazera.png"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/mongolz.png"
+  },
+  {
+   "id": "heroic",
+   "name": "HEROIC",
+   "short": "HER",
+   "region": "Europe",
+   "vrs": 1548,
+   "vrsRank": 18,
+   "color": "#FDE047",
+   "power": 78.9,
+   "players": [
+    {
+     "nick": "susp",
+     "role": "Entry",
+     "stats": [
+      83,
+      86,
+      77,
+      79,
+      79
+     ],
+     "ovr": 81,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/heroic/susp.png",
+     "rating": "1.08"
+    },
+    {
+     "nick": "nilo",
+     "role": "Rifler",
+     "stats": [
+      87,
+      87,
+      78,
+      79,
+      80
+     ],
+     "ovr": 82,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/heroic/nilo.png",
+     "rating": "1.13"
+    },
+    {
+     "nick": "Chr1zN",
+     "role": "IGL",
+     "stats": [
+      72,
+      74,
+      86,
+      86,
+      78
+     ],
+     "ovr": 78,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/heroic/chr1zn.png"
+    },
+    {
+     "nick": "MartinezSa",
+     "role": "AWPer",
+     "stats": [
+      87,
+      84,
+      74,
+      76,
+      80
+     ],
+     "ovr": 80,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/heroic/martinezsa.png",
+     "rating": "1.09"
+    },
+    {
+     "nick": "Brollan",
+     "role": "Lurker",
+     "stats": [
+      88,
+      88,
+      77,
+      76,
+      85
+     ],
+     "ovr": 83,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/heroic/brollan.png",
+     "rating": "1.15"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/heroic.png"
+  },
+  {
+   "id": "mibr",
+   "name": "MIBR",
+   "short": "MIBR",
+   "region": "Americas",
+   "vrs": 1546,
+   "vrsRank": 19,
+   "color": "#60A5FA",
+   "power": 78.9,
+   "players": [
+    {
+     "nick": "insani",
+     "role": "Entry",
+     "stats": [
+      92,
+      95,
+      79,
+      81,
+      84
+     ],
+     "ovr": 86,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/mibr/insani.png",
+     "rating": "1.24"
+    },
+    {
+     "nick": "venomzera",
+     "role": "Rifler",
+     "stats": [
+      82,
+      82,
+      77,
+      78,
+      78
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/mibr/venomzera.png",
+     "rating": "1.04"
+    },
+    {
+     "nick": "LNZ",
+     "role": "IGL",
+     "stats": [
+      75,
+      75,
+      86,
+      86,
+      77
+     ],
+     "ovr": 80,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/mibr/lnz.png",
+     "rating": "0.92"
+    },
+    {
+     "nick": "tomaszin",
+     "role": "Lurker",
+     "stats": [
+      81,
+      81,
+      76,
+      74,
+      81
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/mibr/tomaszin.png",
+     "rating": "1.01"
+    },
+    {
+     "nick": "nqz",
+     "role": "AWPer",
+     "stats": [
+      82,
+      82,
+      73,
+      75,
+      76
+     ],
+     "ovr": 75,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/mibr/nqz.png"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/mibr.png"
+  },
+  {
+   "id": "faze",
+   "name": "FaZe Clan",
+   "short": "FAZE",
+   "region": "Europe",
+   "vrs": 1539,
+   "vrsRank": 20,
+   "color": "#F87171",
+   "power": 78.7,
+   "players": [
+    {
+     "nick": "frozen",
+     "role": "Entry",
+     "stats": [
+      83,
+      86,
+      77,
+      79,
+      79
+     ],
+     "ovr": 81,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/faze/frozen.png",
+     "rating": "1.08"
+    },
+    {
+     "nick": "Twistzz",
+     "role": "IGL",
+     "stats": [
+      86,
+      86,
+      85,
+      84,
+      82
+     ],
+     "ovr": 85,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/faze/twistzz.png",
+     "rating": "1.12"
+    },
+    {
+     "nick": "jcobbb",
+     "role": "Rifler",
+     "stats": [
+      81,
+      81,
+      76,
+      78,
+      76
+     ],
+     "ovr": 78,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/faze/jcobbb.png"
+    },
+    {
+     "nick": "JBOEN",
+     "role": "AWPer",
+     "stats": [
+      86,
+      83,
+      74,
+      76,
+      80
+     ],
+     "ovr": 80,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/faze/jboen.png",
+     "rating": "1.08"
+    },
+    {
+     "nick": "Neityu",
+     "role": "Lurker",
+     "stats": [
+      76,
+      76,
+      74,
+      73,
+      78
+     ],
+     "ovr": 75,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/faze/neityu.png",
+     "rating": "0.92"
+    }
+   ],
+   "maps": {},
+   "logo": "data/logos/faze.png"
+  },
+  {
+   "id": "liquid",
+   "name": "Team Liquid",
+   "short": "TL",
+   "region": "Americas",
+   "vrs": 1528,
+   "vrsRank": 21,
+   "color": "#3B82F6",
+   "power": 78.5,
+   "logo": "data/logos/liquid.png",
+   "logoBg": "#E6EDF3",
+   "players": [
+    {
+     "nick": "Jorko",
+     "role": "AWPer",
+     "stats": [
+      84,
+      81,
+      74,
+      76,
+      79
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/liquid/jorko.png",
+     "rating": "1.03"
+    },
+    {
+     "nick": "EliGE",
+     "role": "Entry",
+     "stats": [
+      87,
+      90,
+      79,
+      81,
+      83
+     ],
+     "ovr": 84,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/liquid/elige.png",
+     "rating": "1.15"
+    },
+    {
+     "nick": "NAF",
+     "role": "Lurker",
+     "stats": [
+      89,
+      89,
+      82,
+      82,
+      88
+     ],
+     "ovr": 86,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/liquid/naf.png",
+     "rating": "1.16"
+    },
+    {
+     "nick": "malbsMd",
+     "role": "Rifler",
+     "stats": [
+      84,
+      84,
+      74,
+      76,
+      79
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/liquid/malbsmd.png",
+     "rating": "1.08"
+    },
+    {
+     "nick": "JT",
+     "role": "IGL",
+     "stats": [
+      75,
+      75,
+      86,
+      84,
+      77
+     ],
+     "ovr": 79,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/liquid/jt.png",
+     "rating": "0.93"
+    }
+   ],
+   "maps": {}
+  },
+  {
+   "id": "100t",
+   "name": "100 Thieves",
+   "short": "100T",
+   "region": "Europe",
+   "vrs": 1511,
+   "vrsRank": 23,
+   "color": "#E0282E",
+   "power": 78.2,
+   "logo": "data/logos/100t.png",
+   "players": [
+    {
+     "nick": "device",
+     "role": "AWPer",
+     "stats": [
+      85,
+      83,
+      82,
+      82,
+      86
+     ],
+     "ovr": 81,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/100t/device.png"
+    },
+    {
+     "nick": "rain",
+     "role": "Entry",
+     "stats": [
+      87,
+      90,
+      82,
+      84,
+      89
+     ],
+     "ovr": 86,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/100t/rain.png",
+     "rating": "1.15"
+    },
+    {
+     "nick": "Gizmy",
+     "role": "IGL",
+     "stats": [
+      70,
+      72,
+      86,
+      84,
+      78
+     ],
+     "ovr": 77,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/100t/gizmy.png"
+    },
+    {
+     "nick": "sirah",
+     "role": "Rifler",
+     "stats": [
+      85,
+      85,
+      75,
+      77,
+      78
+     ],
+     "ovr": 80,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/100t/sirah.png",
+     "rating": "1.09"
+    },
+    {
+     "nick": "poiii",
+     "role": "Lurker",
+     "stats": [
+      88,
+      88,
+      77,
+      77,
+      82
+     ],
+     "ovr": 82,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/100t/poiii.png",
+     "rating": "1.14"
+    }
+   ],
+   "maps": {}
+  },
+  {
+   "id": "bcg",
+   "name": "BC.Game",
+   "short": "BCG",
+   "region": "Asia",
+   "vrs": 1337,
+   "vrsRank": 45,
+   "color": "#2EE59D",
+   "power": 75.0,
+   "logo": "data/logos/bcg.png",
+   "players": [
+    {
+     "nick": "s1mple",
+     "role": "AWPer",
+     "stats": [
+      89,
+      86,
+      80,
+      76,
+      80
+     ],
+     "ovr": 82,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/bcg/s1mple.png",
+     "rating": "1.13"
+    },
+    {
+     "nick": "Magisk",
+     "role": "IGL",
+     "stats": [
+      72,
+      74,
+      84,
+      83,
+      80
+     ],
+     "ovr": 77,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/bcg/magisk.png"
+    },
+    {
+     "nick": "asap",
+     "role": "Rifler",
+     "stats": [
+      78,
+      79,
+      72,
+      74,
+      74
+     ],
+     "ovr": 75,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/bcg/asap.png"
+    },
+    {
+     "nick": "Senzu",
+     "role": "Entry",
+     "stats": [
+      87,
+      90,
+      74,
+      76,
+      79
+     ],
+     "ovr": 81,
+     "score": null,
+     "src": "hltv",
+     "photo": "data/photos/bcg/senzu.png",
+     "rating": "1.15"
+    },
+    {
+     "nick": "mzinho",
+     "role": "Lurker",
+     "stats": [
+      79,
+      80,
+      73,
+      72,
+      76
+     ],
+     "ovr": 76,
+     "score": null,
+     "src": "est",
+     "photo": "data/photos/bcg/mzinho.png"
+    }
+   ],
+   "maps": {}
+  }
+ ],
+ "freeAgents": [
+  {
+   "nick": "jabbi",
+   "role": "Rifler",
+   "stats": [
+    81,
+    82,
+    78,
+    80,
+    79
+   ],
+   "ovr": 80,
+   "score": null,
+   "src": "est"
+  },
+  {
+   "nick": "cmtry",
+   "role": "Support",
+   "stats": [
+    75,
+    76,
+    80,
+    86,
+    77
+   ],
+   "ovr": 79,
+   "score": null,
+   "src": "hltv",
+   "rating": "0.90"
+  },
+  {
+   "nick": "n1ssim",
+   "role": "Support",
+   "stats": [
+    77,
+    78,
+    79,
+    85,
+    77
+   ],
+   "ovr": 79,
+   "score": null,
+   "src": "hltv",
+   "rating": "0.98"
+  },
+  {
+   "nick": "jL",
+   "role": "Rifler",
+   "stats": [
+    83,
+    83,
+    79,
+    80,
+    80
+   ],
+   "ovr": 81,
+   "score": null,
+   "src": "est"
+  },
+  {
+   "nick": "Alkaren",
+   "role": "Entry",
+   "stats": [
+    82,
+    84,
+    75,
+    77,
+    78
+   ],
+   "ovr": 79,
+   "score": null,
+   "src": "hltv",
+   "rating": "1.08"
+  },
+  {
+   "nick": "Ag1l",
+   "role": "Rifler",
+   "stats": [
+    79,
+    80,
+    76,
+    77,
+    77
+   ],
+   "ovr": 78,
+   "score": null,
+   "src": "est"
+  }
+ ]
+}

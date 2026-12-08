@@ -1,0 +1,46 @@
+{
+ "note": "Each level costs 35% more.",
+ "growth": 1.35,
+ "facilities": [
+  {
+   "id": "train",
+   "name": "Training room",
+   "desc": "Boosts weekly training gains.",
+   "base": 20000,
+   "lv": 2,
+   "eff": "+{x5}% training gains"
+  },
+  {
+   "id": "rig",
+   "name": "Workstations",
+   "desc": "PCs and 360Hz monitors, more Aim and Reflexes in matches.",
+   "base": 35000,
+   "lv": 1,
+   "eff": "+{x0.3} Aim, Reflexes"
+  },
+  {
+   "id": "analysis",
+   "name": "Analysis room",
+   "desc": "Demo reviews of opponents; the IGL reads games more accurately.",
+   "base": 30000,
+   "lv": 1,
+   "eff": "+{x3}% IGL read accuracy"
+  },
+  {
+   "id": "rest",
+   "name": "Lounge",
+   "desc": "Faster weekly stamina recovery.",
+   "base": 25000,
+   "lv": 1,
+   "eff": "+{x2} stamina/week"
+  },
+  {
+   "id": "studio",
+   "name": "Streaming studio",
+   "desc": "Players stream off-hours, bringing fans and money.",
+   "base": 22000,
+   "lv": 2,
+   "eff": "+{x3}% sponsor income"
+  }
+ ]
+}

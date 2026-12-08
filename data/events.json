@@ -1,0 +1,373 @@
+{
+ "note": "Fictional game events. {team} = your team name; {p1}..{p5} = players in lineup order.",
+ "events": [
+  {
+   "id": "fanmeet",
+   "title": "Fans want to meet the team in Riyadh",
+   "body": "The {team} fan club asks for a 3-hour signing session this weekend. Fans are excited, but practice time will be cut.",
+   "choices": [
+    {
+     "label": "Hold the fan meet",
+     "sub": "-$6,000 · +4,000 fans · morale +4 · team stamina -5",
+     "fx": {
+      "money": -6000,
+      "fans": 4000,
+      "morale": 4,
+      "staminaAll": -5
+     }
+    },
+    {
+     "label": "Politely decline",
+     "sub": "Morale -2",
+     "fx": {
+      "morale": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "sponsor",
+   "title": "Gear brand offers a sponsorship",
+   "body": "A mouse and headset maker offers a $20,000 deal, plus a full-day ad shoot.",
+   "choices": [
+    {
+     "label": "Sign the deal",
+     "sub": "+$20,000 · team stamina -8",
+     "fx": {
+      "money": 20000,
+      "staminaAll": -8
+     }
+    },
+    {
+     "label": "Decline, focus on matches",
+     "sub": "Morale +1",
+     "fx": {
+      "morale": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "title": "Preseason interview",
+   "body": "A reporter asks about {team}'s goals this season. Your answer will spread across social media.",
+   "choices": [
+    {
+     "label": "\"We're here to win the Major\"",
+     "sub": "Morale +5 · +1,500 fans",
+     "fx": {
+      "morale": 5,
+      "fans": 1500
+     }
+    },
+    {
+     "label": "\"One match at a time\"",
+     "sub": "Morale +2",
+     "fx": {
+      "morale": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "rest",
+   "title": "{p4} asks for a week off",
+   "body": "{p4} has a sore wrist after a heavy practice block and wants a full week of rest.",
+   "choices": [
+    {
+     "label": "Give the week off",
+     "sub": "{p4} stamina +30 · morale +3",
+     "fx": {
+      "stamina": {
+       "p4": 30
+      },
+      "morale": 3
+     }
+    },
+    {
+     "label": "Persuade him to keep practicing",
+     "sub": "Morale -5",
+     "fx": {
+      "morale": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "stream",
+   "title": "{p1} wants to stream overnight",
+   "body": "A 10-hour stream will draw lots of fans, but {p1} will be short on sleep before practice week.",
+   "choices": [
+    {
+     "label": "Allow it",
+     "sub": "+3,000 fans · {p1} stamina -12",
+     "fx": {
+      "fans": 3000,
+      "stamina": {
+       "p1": -12
+      }
+     }
+    },
+    {
+     "label": "Cap it at 3 hours",
+     "sub": "+800 fans",
+     "fx": {
+      "fans": 800
+     }
+    }
+   ]
+  },
+  {
+   "id": "bootcamp",
+   "title": "Bootcamp proposal in Belgrade",
+   "body": "The coaching staff wants a 5-day camp focused only on teamwork and tactics.",
+   "choices": [
+    {
+     "label": "Approve the bootcamp",
+     "sub": "-$15,000 · team +1 Teamwork · morale +3",
+     "fx": {
+      "money": -15000,
+      "statAll": [
+       3,
+       1
+      ],
+      "morale": 3
+     }
+    },
+    {
+     "label": "Maybe later",
+     "sub": "No change",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "rumor",
+   "title": "Rumor: a team is asking about {p3}",
+   "body": "The media reports that a big team is enquiring about {p3}. Fans are anxious for a response.",
+   "choices": [
+    {
+     "label": "Confirm he stays",
+     "sub": "Morale +4 · +1,000 fans",
+     "fx": {
+      "morale": 4,
+      "fans": 1000
+     }
+    },
+    {
+     "label": "No comment",
+     "sub": "Morale -3 · +2,000 fans (curiosity)",
+     "fx": {
+      "morale": -3,
+      "fans": 2000
+     }
+    }
+   ]
+  },
+  {
+   "id": "merch",
+   "title": "New jersey is selling fast",
+   "body": "The new jersey sold out in 2 days. The manufacturer asks whether to print more.",
+   "choices": [
+    {
+     "label": "Print 5,000 more",
+     "sub": "+$14,000 (after costs) · +1,500 fans",
+     "fx": {
+      "money": 14000,
+      "fans": 1500
+     }
+    },
+    {
+     "label": "Keep it limited",
+     "sub": "+2,500 fans (rarity)",
+     "fx": {
+      "fans": 2500
+     }
+    }
+   ]
+  },
+  {
+   "id": "charity",
+   "title": "Charity show match",
+   "body": "An organization invites {team} to a show match raising funds for schools in Riyadh.",
+   "choices": [
+    {
+     "label": "Take part",
+     "sub": "+3,500 fans · morale +3 · team stamina -4",
+     "fx": {
+      "fans": 3500,
+      "morale": 3,
+      "staminaAll": -4
+     }
+    },
+    {
+     "label": "Send best wishes, skip it",
+     "sub": "+500 fans",
+     "fx": {
+      "fans": 500
+     }
+    }
+   ]
+  },
+  {
+   "id": "analyst",
+   "title": "Analyst candidate",
+   "body": "An analyst who worked for a top 10 team wants to join, $8,000 for the season paid upfront.",
+   "choices": [
+    {
+     "label": "Hire him",
+     "sub": "-$8,000 · team +1 Tactics",
+     "fx": {
+      "money": -8000,
+      "statAll": [
+       2,
+       1
+      ]
+     }
+    },
+    {
+     "label": "Not needed now",
+     "sub": "No change",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "psych",
+   "title": "Sports psychologist",
+   "body": "The board suggests bringing in a sports psychologist for 2 weeks.",
+   "choices": [
+    {
+     "label": "Bring them in",
+     "sub": "-$10,000 · team +1 Mentality (attribute) · morale +5",
+     "fx": {
+      "money": -10000,
+      "statAll": [
+       4,
+       1
+      ],
+      "morale": 5
+     }
+    },
+    {
+     "label": "Skip",
+     "sub": "No change",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "clip",
+   "title": "{p2} highlight clip goes viral",
+   "body": "{p2}'s 1v4 from a scrim leaked and is all over social media.",
+   "choices": [
+    {
+     "label": "Repost on the official channel",
+     "sub": "+4,000 fans · morale +2",
+     "fx": {
+      "fans": 4000,
+      "morale": 2
+     }
+    },
+    {
+     "label": "Ask for takedown to hide strats",
+     "sub": "Morale +1 · strats stay hidden",
+     "fx": {
+      "morale": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jet",
+   "title": "Packed travel schedule",
+   "body": "The flight to the next event was rescheduled; the team will arrive just before matches.",
+   "choices": [
+    {
+     "label": "Upgrade to business class",
+     "sub": "-$9,000 · team stamina +6",
+     "fx": {
+      "money": -9000,
+      "staminaAll": 6
+     }
+    },
+    {
+     "label": "Keep the old tickets",
+     "sub": "Team stamina -6",
+     "fx": {
+      "staminaAll": -6
+     }
+    }
+   ]
+  },
+  {
+   "id": "content",
+   "title": "Content team wants a vlog",
+   "body": "The media team wants to film a behind-the-scenes vlog all week.",
+   "choices": [
+    {
+     "label": "Agree",
+     "sub": "+2,500 fans · team stamina -3",
+     "fx": {
+      "fans": 2500,
+      "staminaAll": -3
+     }
+    },
+    {
+     "label": "Film just one day",
+     "sub": "+700 fans",
+     "fx": {
+      "fans": 700
+     }
+    }
+   ]
+  },
+  {
+   "id": "scrim",
+   "title": "Scrim invite from a top team",
+   "body": "A VRS top 5 team invites you to a week of private scrims.",
+   "choices": [
+    {
+     "label": "Accept",
+     "sub": "Team +1 Teamwork · stamina -5",
+     "fx": {
+      "statAll": [
+       3,
+       1
+      ],
+      "staminaAll": -5
+     }
+    },
+    {
+     "label": "Decline to hide strats",
+     "sub": "Morale +1",
+     "fx": {
+      "morale": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gamingchair",
+   "title": "Gaming chair sponsor renewal",
+   "body": "The gaming chair deal is ending; they offer a renewal at a higher price.",
+   "choices": [
+    {
+     "label": "Renew",
+     "sub": "+$12,000",
+     "fx": {
+      "money": 12000
+     }
+    },
+    {
+     "label": "Find a new partner",
+     "sub": "+$6,000 · +1,000 fans",
+     "fx": {
+      "money": 6000,
+      "fans": 1000
+     }
+    }
+   ]
+  }
+ ]
+}

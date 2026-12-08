@@ -1,0 +1,168 @@
+{
+ "note": "Tournament names, prize money and VRS points are game values. Formats: 8-team groups (week 1) then BO3 semifinals and a BO3/BO5 final; Tier S events use a 16-team Swiss stage (3 wins advance, 3 losses out; BO1 with BO3 deciders) followed by an 8-team bracket.",
+ "placeShare": {
+  "1": 0.4,
+  "2": 0.2,
+  "3": 0.1,
+  "5": 0.05,
+  "9": 0.02
+ },
+ "vrsShare": {
+  "1": 1,
+  "2": 0.6,
+  "3": 0.35,
+  "5": 0.15,
+  "9": 0.05
+ },
+ "tournaments": [
+  {
+   "id": "t1",
+   "name": "Online Series #4",
+   "tier": "C",
+   "week": 2,
+   "prize": 40000,
+   "vrs": 60,
+   "req": 99,
+   "pool": "low",
+   "desc": "8 teams · GSL-style groups (BO1) · BO3 semifinals and final · online",
+   "weeks": 2,
+   "format": "groups",
+   "bo": {
+    "group": 1,
+    "sf": 3,
+    "final": 3
+   }
+  },
+  {
+   "id": "t2",
+   "name": "Masters Riyadh",
+   "tier": "A",
+   "week": 5,
+   "prize": 250000,
+   "vrs": 180,
+   "req": 16,
+   "pool": "top",
+   "desc": "8 teams · groups of BO3 · BO3 semifinals · BO5 grand final · LAN",
+   "weeks": 3,
+   "format": "groups",
+   "bo": {
+    "group": 3,
+    "sf": 3,
+    "final": 5
+   }
+  },
+  {
+   "id": "t3",
+   "name": "European Open",
+   "tier": "B",
+   "week": 9,
+   "prize": 100000,
+   "vrs": 100,
+   "req": 30,
+   "pool": "mid",
+   "desc": "8 teams · groups (BO1) · BO3 playoffs · LAN",
+   "weeks": 2,
+   "format": "groups",
+   "bo": {
+    "group": 1,
+    "sf": 3,
+    "final": 3
+   }
+  },
+  {
+   "id": "t4",
+   "name": "Intercontinental Cup",
+   "tier": "B",
+   "week": 11,
+   "prize": 150000,
+   "vrs": 120,
+   "req": 20,
+   "pool": "mid",
+   "desc": "8 teams · groups (BO1) · BO3 playoffs · LAN",
+   "weeks": 2,
+   "format": "groups",
+   "bo": {
+    "group": 1,
+    "sf": 3,
+    "final": 3
+   }
+  },
+  {
+   "id": "t5",
+   "name": "Autumn Rivals",
+   "tier": "A",
+   "week": 13,
+   "prize": 350000,
+   "vrs": 200,
+   "req": 8,
+   "pool": "top",
+   "desc": "8 teams · groups (BO1) · BO3 semifinals · BO5 grand final · LAN",
+   "weeks": 3,
+   "format": "groups",
+   "bo": {
+    "group": 1,
+    "sf": 3,
+    "final": 5
+   }
+  },
+  {
+   "id": "t6",
+   "name": "Online Series #5",
+   "tier": "C",
+   "week": 16,
+   "prize": 40000,
+   "vrs": 60,
+   "req": 99,
+   "pool": "low",
+   "desc": "8 teams · groups (BO1) · BO3 playoffs · online",
+   "weeks": 2,
+   "format": "groups",
+   "bo": {
+    "group": 1,
+    "sf": 3,
+    "final": 3
+   }
+  },
+  {
+   "id": "t7",
+   "name": "Winter Major",
+   "tier": "S",
+   "week": 18,
+   "prize": 1250000,
+   "vrs": 400,
+   "req": 16,
+   "pool": "top",
+   "desc": "16 teams · Swiss stage (BO1, BO3 for advancement and elimination matches) · 8-team BO3 playoffs · LAN",
+   "weeks": 3,
+   "format": "swiss",
+   "bo": {
+    "swiss": 1,
+    "decider": 3,
+    "qf": 3,
+    "sf": 3,
+    "final": 3
+   }
+  },
+  {
+   "id": "t8",
+   "name": "World Finals",
+   "tier": "S",
+   "week": 21,
+   "prize": 1000000,
+   "vrs": 350,
+   "req": 8,
+   "pool": "top",
+   "desc": "16 teams · Swiss stage (BO1, BO3 for advancement and elimination) · BO3 playoffs · BO5 grand final · LAN",
+   "weeks": 3,
+   "format": "swiss",
+   "bo": {
+    "swiss": 1,
+    "decider": 3,
+    "qf": 3,
+    "sf": 3,
+    "final": 5
+   }
+  }
+ ],
+ "seasonWeeks": 24
+}
